@@ -1,0 +1,82 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "blogs": "Blogs",
+    "contact": "Contact"
+  },
+  "hero": {
+    "label": "ARTISTIC WEAVING EXPERTISE",
+    "title": "Nesavalargalin Tholan",
+    "tagline": "Heritage Weaving, Reimagined Through Innovation",
+    "subtitle": "Handwoven with care, crafted with tradition",
+    "ctaPrimary": "Explore Services",
+    "intro": "Built for the long haul, Delivering high-performance industrial machinery and powerloom solutions. We combine engineering excellence with durability to power the textile industry forward.",
+    "ctaSecondary": "Get in Touch"
+  },
+  "features": {
+  "qualityTitle": "Premium Quality",
+  "qualityDesc": "Heavy-duty performance built to last.",
+  "techTitle": "Modern Tech",
+  "techDesc": "Blending traditional weaving with smart engineering.",
+  "globalTitle": "Seamless Integration",
+  "globalDesc": "Seamless integration with your existing production line.",
+  "serviceTitle": "Trusted Service",
+  "serviceDesc": "Always-ready service to keep your looms running."
+},
+  "about": {
+    "label": "About Us",
+    "title": "The Story of Thari",
+    "description": "Thari is a celebration of traditional handloom craftsmanship. Every thread tells a story of heritage, patience, and artistry passed down through generations of weavers."
+  },
+  "services": {
+    "label": "Our Services",
+    "title": "What We Offer",
+    "description": "From custom weaving to restoration, we bring authentic handloom craftsmanship to every piece.",
+    "requestBtn": "Request Service",
+    "items": {
+      "products": {
+        "title": "Handloom Products",
+        "desc": "Authentic sarees, dhotis, bedsheets and towels woven by skilled artisans."
+      },
+      "custom": {
+        "title": "Custom Weaving",
+        "desc": "Personalized designs woven to your specifications and color preferences."
+      },
+      "bulk": {
+        "title": "Bulk Orders",
+        "desc": "Large-scale production for boutiques, events and corporate gifting."
+      },
+      "wholesale": {
+        "title": "Wholesale Supply",
+        "desc": "Reliable supply of quality handloom products for retailers."
+      },
+      "repair": {
+        "title": "Repairs & Restoration",
+        "desc": "Expert restoration to bring your treasured handloom pieces back to life."
+      }
+    }
+  },
+  "blogs": {
+    "label": "From the Loom",
+    "title": "Our Blog",
+    "description": "Stories, techniques and insights from the world of handloom."
+  },
+  "contact": {
+    "label": "Contact Us",
+    "title": "Let's Connect",
+    "description": "Have a question or a custom request? We'd love to hear from you."
+  },
+  "form": {
+    "name": "Full Name",
+    "phone": "Phone Number",
+    "email": "Email (optional)",
+    "serviceType": "Service Type",
+    "message": "Your Message / Requirements",
+    "submit": "Submit Request",
+    "submitting": "Submitting...",
+    "success": "Your request has been submitted! We'll contact you soon.",
+    "error": "Something went wrong. Please try again."
+  }
+}
