@@ -30,34 +30,39 @@
     "title": "The Story of Thari",
     "description": "Thari is a celebration of traditional handloom craftsmanship. Every thread tells a story of heritage, patience, and artistry passed down through generations of weavers."
   },
-  "services": {
-    "label": "Our Services",
-    "title": "What We Offer",
-    "description": "From custom weaving to restoration, we bring authentic handloom craftsmanship to every piece.",
-    "requestBtn": "Request Service",
-    "items": {
-      "products": {
-        "title": "Handloom Products",
-        "desc": "Authentic sarees, dhotis, bedsheets and towels woven by skilled artisans."
-      },
-      "custom": {
-        "title": "Custom Weaving",
-        "desc": "Personalized designs woven to your specifications and color preferences."
-      },
-      "bulk": {
-        "title": "Bulk Orders",
-        "desc": "Large-scale production for boutiques, events and corporate gifting."
-      },
-      "wholesale": {
-        "title": "Wholesale Supply",
-        "desc": "Reliable supply of quality handloom products for retailers."
-      },
-      "repair": {
-        "title": "Repairs & Restoration",
-        "desc": "Expert restoration to bring your treasured handloom pieces back to life."
-      }
+"services": {
+"label": "Reliable Solutions",
+"title": "Our Services",
+  "description": "31 years of trusted expertise in powerloom and jacquard solutions.",
+  "exploreMore": "Explore All Services",
+"exploreBtn": "View More",
+  "items": {
+    "jacquard": {
+      "title": "Jacquard Machine Service",
+      "desc": "Expert servicing and repair for all jacquard machines."
+    },
+    "newSales": {
+      "title": "New Machine Sales",
+      "desc": "Sale of new powerloom and jacquard machinery."
+    },
+    "secondHand": {
+      "title": "Second-Hand Machine Sales",
+      "desc": "Quality-tested second-hand machines at best prices."
+    },
+    "newRagam": {
+      "title": "New Ragam Setup",
+      "desc": "Complete setup for new ragam designs and patterns."
+    },
+    "oldRagam": {
+      "title": "Old Ragam Troubleshooting",
+      "desc": "Fast diagnosis and repair for old ragam issues."
+    },
+    "complete": {
+      "title": "Complete Powerloom Services",
+      "desc": "End-to-end powerloom solutions under one roof."
     }
-  },
+  }
+},
   "blogs": {
     "label": "From the Loom",
     "title": "Our Blog",
