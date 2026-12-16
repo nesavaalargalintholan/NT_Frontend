@@ -8,7 +8,7 @@ export const Services = () => {
     { key: "jacquard", img: "/image/Thari_14.jpg", size: "bento-large" },
     { key: "newSales", img: "/image/Thari_2.jpg", size: "bento-small" },
     { key: "secondHand", img: "/image/Thari_1.jpg", size: "bento-small" },
-    { key: "newRagam", img: "/image/Thari_17.jpg", size: "bento-wide" },
+    { key: "newRagam", img: "/image/Thari_17.webp", size: "bento-wide" },
     { key: "oldRagam", img: "/image/Thari_12.jpg", size: "bento-small" },
       { key: "extraWide", img: "/image/Thari_16.jpg", size: "bento-wide" },  // 👈 புது card (நடுவுல)
 

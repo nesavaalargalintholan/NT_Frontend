@@ -1026,9 +1026,20 @@ body.lang-ta .hero-label {
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 240px;
-  gap: 18px;
-  margin-top: 50px;
+  
+  /* 👇 Full width-ஆ விரிக்க */
+  width: 100vw;             /* Viewport width முழுசா */
+  max-width: 100vw;         /* Max-உம் 100vw */
+  
+  /* 👇 Grid-ஐ section-inner-ஐ தாண்டி வெளிய கொண்டு வர */
+  margin-left: calc(50% - 50vw);  /* 👈 இது தான் Key! */
+  
+  grid-auto-rows: minmax(200px, 18vw);
+  gap: clamp(12px, 1.2vw, 20px);
+  margin-top: clamp(30px, 4vw, 50px);
+  
+  /* 👇 Full width-க்கு padding (edge-ல ஒட்டாம) */
+  padding: 0 clamp(16px, 2vw, 40px);
 }
 
 /* Grid positions */
