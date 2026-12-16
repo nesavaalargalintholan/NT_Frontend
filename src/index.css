@@ -1052,14 +1052,14 @@ body.lang-ta .hero-label {
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid rgba(198, 161, 91, 0.3);
+  border: 1.5px solid rgba(198, 161, 91, 0.3);
   cursor: pointer;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   background: var(--primary-darker);
 }
 
 .bento-card:hover {
-  border-color: var(--gold-antique);
+  border-color: var(--gold-light);
   box-shadow: 0 0 30px rgba(198, 161, 91, 0.4), var(--shadow-lg);
   transform: scale(1.02);
 }
@@ -1092,7 +1092,7 @@ body.lang-ta .hero-label {
   background: linear-gradient(
     to top,
     rgba(13, 59, 46, 0.95) 0%,
-    rgba(13, 59, 46, 0.6) 50%,
+    rgba(13, 59, 46, 0.4) 50%,
     transparent 100%
   );
 }
@@ -1178,7 +1178,7 @@ body.lang-ta .hero-label {
 @media (max-width: 600px) {
   .bento-grid {
     grid-template-columns: 1fr;
-    grid-auto-rows: 240px;
+    grid-auto-rows: 250px;
   }
   .bento-large,
   .bento-small,
@@ -1186,7 +1186,27 @@ body.lang-ta .hero-label {
     grid-column: span 1;
     grid-row: span 1;
   }
+
+  .bento-overlay p {
+    -webkit-line-clamp: 4;
+  }
+
+  .bento-large .bento-overlay p {
+    -webkit-line-clamp: 4;
+  }
+
+  /* 👇 Large card-ன் font-ஐ normal card மாதிரி ஆக்க */
+  .bento-large .bento-overlay h3 {
+    font-size: 18px; /* 👈 24px → 18px */
+  }
+
+  .bento-large .bento-overlay p {
+    font-size: 13px; /* 👈 15px → 13px */
+    -webkit-line-clamp: 4;
+  }
 }
+
+
 
 /* ============================================
    GLOWING STAR (Pulse / In-Out)
@@ -1411,8 +1431,27 @@ body.lang-ta .hero-label {
     min-width: 240px;
     height: 88px;
     padding: 0 48px;
-    font-size: 13px;
-    letter-spacing: 1.8px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+  }
+
+  .btn-arrow {
+    font-size: 16px;
+  }
+
+  /* 👇 Tamil-க்கு மட்டும் (mobile-ல) */
+  body.lang-ta .btn-frame-only {
+    font-size: 10px;       /* 👈 11px → 10px (தமிழ் fit ஆக) */
+    letter-spacing: 0.5px; /* 👈 1.2px → 0.5px (இடம் சேமிக்க) */
+    padding: 0 36px;       /* 👈 48px → 36px (text-க்கு இடம்) */
+  }
+
+  body.lang-ta .btn-text {
+    font-size: 10px;       /* 👈 Text மட்டும் சின்னதா */
+  }
+
+  body.lang-ta .btn-arrow {
+    font-size: 12px;       /* 👈 Arrow-ஐயும் கொஞ்சம் சின்னதா */
   }
 }
 

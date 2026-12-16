@@ -5,11 +5,13 @@ export const Services = () => {
   const { t } = useLang();
 
   const services = [
-    { key: "jacquard", img: "/image/Thari_1.jpg", size: "bento-large" },
+    { key: "jacquard", img: "/image/Thari_14.jpg", size: "bento-large" },
     { key: "newSales", img: "/image/Thari_2.jpg", size: "bento-small" },
-    { key: "secondHand", img: "/image/Thari_3.jpg", size: "bento-small" },
-    { key: "newRagam", img: "/image/Thari_4.jpg", size: "bento-wide" },
-    { key: "oldRagam", img: "/image/Thari_5.jpg", size: "bento-small" },
+    { key: "secondHand", img: "/image/Thari_1.jpg", size: "bento-small" },
+    { key: "newRagam", img: "/image/Thari_17.jpg", size: "bento-wide" },
+    { key: "oldRagam", img: "/image/Thari_12.jpg", size: "bento-small" },
+      { key: "extraWide", img: "/image/Thari_16.jpg", size: "bento-wide" },  // 👈 புது card (நடுவுல)
+
     { key: "complete", img: "/image/Thari_6.jpg", size: "bento-small" },
   ];
 
