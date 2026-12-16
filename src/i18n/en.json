@@ -35,7 +35,8 @@
 "title": "Our Services",
   "description": "31 years of trusted expertise in powerloom and jacquard solutions.",
   "exploreMore": "Explore All Services",
-"exploreBtn": "View More",
+"exploreBtn": "Explore All Services",
+
   "items": {
     "jacquard": {
       "title": "Jacquard Machine Service",
