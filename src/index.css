@@ -590,13 +590,9 @@ body.lang-ta .hero-label {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: repeating-radial-gradient(
-    circle at 50% 50%,
-    rgba(15, 68, 55, 0.06) 0px,
-    rgba(15, 68, 55, 0.06) 1px,
-    transparent 1px,
-    transparent 10px
-  );
+  background-image:
+    repeating-linear-gradient(45deg, rgba(15, 68, 55, 0.05) 0px, rgba(15, 68, 55, 0.05) 1px, transparent 1px, transparent 20px),
+    repeating-linear-gradient(-45deg, rgba(15, 68, 55, 0.05) 0px, rgba(15, 68, 55, 0.05) 1px, transparent 1px, transparent 20px);
   pointer-events: none;
   z-index: 1;
 }
@@ -1529,14 +1525,14 @@ body.lang-ta .contact-label {
 /* "Connect" / "இணைவோம்" — Emerald + Silver Shine Bold */
 .contact-connect-emerald {
   background: linear-gradient(
-    176deg,
+    174deg,
     #155344 0%,
     #c8cdd0 2%,
     #0f4437 40%,
     #0f4437 50%,
     #c8cdd0 65%,
     #287261 70%,
-    #287261 80%,
+    #0f4437 80%,
     #0f4437 100%
   );
   -webkit-background-clip: text;
@@ -1551,8 +1547,11 @@ body.lang-ta .contact-label {
 /* Tamil-க்கு மட்டும் Bold + Glow extra */
 body.lang-ta .contact-connect-emerald {
   background: linear-gradient(
-    156deg,
+    174deg,
     #155344 0%,
+    #c8cdd0 2%,
+    #287261 10%,
+    #0f4437 20%,
     #0f4437 40%,
     #0f4437 50%,
     #c8cdd0 65%,
@@ -1566,10 +1565,12 @@ body.lang-ta .contact-connect-emerald {
   -webkit-text-fill-color: transparent;
   color: transparent;
 
+  /* 👇 Tamil Font */
+  font-family: var(--font-tamil);   /* Noto Sans Tamil */
+
   font-weight: 900;
   filter:
-    drop-shadow(0 0 12px rgba(201, 214, 221, 0.6))
-    drop-shadow(0 0 22px rgba(30, 111, 92, 0.5));
+    drop-shadow(0 0 15px rgba(201, 214, 221, 0.5))
 }
 
 .contact-divider {
