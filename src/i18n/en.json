@@ -73,11 +73,13 @@
     "title": "Our Blog",
     "description": "Stories, techniques and insights from the world of handloom."
   },
-  "contact": {
-    "label": "Contact Us",
-    "title": "Let's Connect",
-    "description": "Have a question or a custom request? We'd love to hear from you."
-  },
+"contact": {
+  "label": "GET IN TOUCH",
+  "title": "Let's Connect",
+  "description": "Have a question or a custom request? We'd love to hear from you.",
+  "socialTitle": "FOLLOW OUR JOURNEY",
+  "socialSubtitle": "Connect with us on social media"
+},
   "form": {
     "name": "Full Name",
     "phone": "Phone Number",
@@ -88,5 +90,11 @@
     "submitting": "Submitting...",
     "success": "Your request has been submitted! We'll contact you soon.",
     "error": "Something went wrong. Please try again."
-  }
+  },
+  "social": {
+  "instagram": "Instagram",
+  "facebook": "Facebook",
+  "whatsapp": "WhatsApp",
+  "youtube": "YouTube"
+}
 }

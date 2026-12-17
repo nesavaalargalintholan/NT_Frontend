@@ -580,8 +580,25 @@ body.lang-ta .hero-label {
 }
 
 .section-gold {
+  position: relative;
   background: var(--grad-gold-btn);
   color: var(--text);
+  overflow: hidden;
+}
+
+.section-gold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-radial-gradient(
+    circle at 50% 50%,
+    rgba(15, 68, 55, 0.06) 0px,
+    rgba(15, 68, 55, 0.06) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* ============================================
@@ -1474,5 +1491,408 @@ body.lang-ta .hero-label {
   .btn-glass-sweep::after,
   .btn-arrow {
     transition: none;
+  }
+}
+
+/* ============================================
+   CONTACT — GOLD BG + EMERALD SILVER ACCENTS
+   ============================================ */
+
+.contact-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.contact-label {
+  color: black;              /* 👈 Violet contrast on Gold bg */
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(107, 47, 160, 0.4);
+}
+
+/* Tamil-க்கு மட்டும் letter-spacing குறைக்க */
+body.lang-ta .contact-label {
+  font-family: var(--font-tamil);   /* Noto Sans Tamil */
+  letter-spacing: 2px;              /* 👈 6px → 2px (தமிழ் எழுத்துக்கு ஏத்த இடைவெளி) */
+  font-size: 14px;                  /* அதே அளவு */
+}
+
+.contact-title {
+  color: var(--text);
+  font-weight: 900;
+  font-size: clamp(2rem, 5vw, 64px); /* 👈 Fluid — Mobile-ல சின்னதா, Desktop-ல 64px வரை */
+}
+
+/* "Connect" / "இணைவோம்" — Emerald + Silver Shine Bold */
+.contact-connect-emerald {
+  background: linear-gradient(
+    176deg,
+    #155344 0%,
+    #c8cdd0 2%,
+    #0f4437 40%,
+    #0f4437 50%,
+    #c8cdd0 65%,
+    #287261 70%,
+    #287261 80%,
+    #0f4437 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 900;             /* 👈 Bold */
+  letter-spacing: 1px;
+  filter: drop-shadow(0 0 15px rgba(201, 214, 221, 0.5));
+}
+
+/* Tamil-க்கு மட்டும் Bold + Glow extra */
+body.lang-ta .contact-connect-emerald {
+  background: linear-gradient(
+    156deg,
+    #155344 0%,
+    #0f4437 40%,
+    #0f4437 50%,
+    #c8cdd0 65%,
+    #287261 70%,
+    #0f4437 80%,
+    #0f4437 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+
+  font-weight: 900;
+  filter:
+    drop-shadow(0 0 12px rgba(201, 214, 221, 0.6))
+    drop-shadow(0 0 22px rgba(30, 111, 92, 0.5));
+}
+
+.contact-divider {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #1E6F5C,
+    #C9D6DD,
+    #1E6F5C,
+    transparent
+  ) !important;
+}
+
+.contact-description {
+  color: var(--text);
+  max-width: 620px;
+  margin: 0 auto 30px;
+}
+
+/* ============================================
+   SOCIAL MEDIA — CENTER OF ATTRACTION
+   ============================================ */
+
+.contact-social {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.contact-social-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.contact-social-subtitle {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 50px;
+}
+
+.contact-social-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20rem;
+  flex-wrap: wrap;
+}
+
+.contact-social-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--primary-dark);
+  transition: all 0.35s ease;
+}
+
+/* ============================================
+   CIRCLE — 3D SHINY BORDER (Bevel Effect)
+   ============================================ */
+
+.contact-social-circle {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* 👇 Border-ஐ Circle-க்கு ஏத்து — background-clip trick */
+  border: 3px solid transparent;
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  
+  /* 3D Bevel (Diagonal light + Silver) */
+  background-image:
+    /* 1. Inner content (solid, brand color will override) */
+    linear-gradient(145deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%, rgba(0, 0, 0, 0.15) 100%),
+    /* 2. Border layer — Silver 3D shine (Circular) */
+    conic-gradient(
+      from 135deg,
+      #ffffff 0deg,
+      #C9D6DD 60deg,
+      #6e8591 130deg,
+      #e8f1f6 200deg,
+      #ffffff 280deg,
+      #C9D6DD 360deg
+    );
+
+  overflow: hidden;
+  transition: all 0.45s ease;
+
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Shine Sweep (top-left → bottom-right) */
+.contact-social-circle::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -100%;
+  width: 100%;
+  height: 250%;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0.05) 65%,
+    transparent 100%
+  );
+  transform: translateX(-200%) rotate(0deg);
+  transition: transform 1.1s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.contact-social-link:hover .contact-social-circle::before {
+  transform: translateX(260%) rotate(0deg);
+}
+
+/* Icon */
+.contact-social-icon {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  position: relative;
+  z-index: 3;
+}
+
+.contact-social-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Name */
+.contact-social-name {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+    margin-top: 15px;   /* 👈 Circle-க்கும் Name-க்கும் extra gap */
+
+}
+
+/* ============================================
+   SOCIAL MEDIA — BRAND COLORS + 3D BORDER
+   ============================================ */
+
+/* ---- Instagram ---- */
+.social-instagram .contact-social-circle {
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.25) 0%, transparent 40%, rgba(0, 0, 0, 0.15) 100%),
+    linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: #ffb340;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.3),
+    0 8px 22px rgba(220, 39, 67, 0.4);
+}
+.social-instagram .contact-social-icon { color: #fff; }
+
+/* Instagram Hover — Silver border + Brand color glow */
+.social-instagram:hover .contact-social-circle {
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.25) 0%, transparent 40%, rgba(0, 0, 0, 0.15) 100%),
+    linear-gradient(135deg, #1E6F5C 0%, #0D3B2E 100%);
+  border-color: #e6eef3;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(220, 39, 67, 0.7),
+    0 0 55px rgba(220, 39, 67, 0.45),
+    0 0 80px rgba(188, 24, 136, 0.3);
+}
+/* Default: white icon visible, gradient hidden */
+.social-instagram .contact-social-icon .icon-default {
+  display: block;
+}
+.social-instagram .contact-social-icon .icon-gradient {
+  display: none;
+}
+
+/* Hover: gradient visible, default hidden */
+.social-instagram:hover .contact-social-icon .icon-default {
+  display: none;
+}
+.social-instagram:hover .contact-social-icon .icon-gradient {
+  display: block;
+}
+/* ---- Facebook ---- */
+.social-facebook .contact-social-circle {
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.25) 0%, transparent 40%, rgba(0, 0, 0, 0.15) 100%),
+    linear-gradient(135deg, #1877f2 0%, #0a4da8 100%);
+  border-color: #5aa0ff;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.3),
+    0 8px 22px rgba(24, 119, 242, 0.4);
+}
+.social-facebook .contact-social-icon { color: #fff; }
+
+.social-facebook:hover .contact-social-circle {
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.25) 0%, transparent 40%, rgba(0, 0, 0, 0.15) 100%),
+    linear-gradient(135deg, #1E6F5C 0%, #0D3B2E 100%);
+  border-color: #e6eef3;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(24, 119, 242, 0.7),
+    0 0 55px rgba(24, 119, 242, 0.45),
+    0 0 80px rgba(24, 119, 242, 0.3);
+}
+.social-facebook:hover .contact-social-icon { color: #1877f2; }
+
+/* ---- WhatsApp ---- */
+.social-whatsapp .contact-social-circle {
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.25) 0%, transparent 40%, rgba(0, 0, 0, 0.15) 100%),
+    linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  border-color: #7cffb1;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.3),
+    0 8px 22px rgba(37, 211, 102, 0.4);
+}
+.social-whatsapp .contact-social-icon { color: #fff; }
+
+.social-whatsapp:hover .contact-social-circle {
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.25) 0%, transparent 40%, rgba(0, 0, 0, 0.15) 100%),
+    linear-gradient(135deg, #1E6F5C 0%, #0D3B2E 100%);
+  border-color: #e6eef3;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(37, 211, 102, 0.7),
+    0 0 55px rgba(37, 211, 102, 0.45),
+    0 0 80px rgba(37, 211, 102, 0.3);
+}
+.social-whatsapp:hover .contact-social-icon { color: #25d366; }
+
+/* ---- YouTube ---- */
+.social-youtube .contact-social-circle {
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.25) 0%, transparent 40%, rgba(0, 0, 0, 0.15) 100%),
+    linear-gradient(135deg, #ff0000 0%, #b80000 100%);
+  border-color: #ff7a7a;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.3),
+    0 8px 22px rgba(255, 0, 0, 0.4);
+}
+.social-youtube .contact-social-icon { color: #fff; }
+
+.social-youtube:hover .contact-social-circle {
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.25) 0%, transparent 40%, rgba(0, 0, 0, 0.15) 100%),
+    linear-gradient(135deg, #1E6F5C 0%, #0D3B2E 100%);
+  border-color: #e6eef3;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(255, 0, 0, 0.7),
+    0 0 55px rgba(255, 0, 0, 0.45),
+    0 0 80px rgba(255, 0, 0, 0.3);
+}
+
+.social-youtube:hover .contact-social-icon { color: red; }
+
+/* ============================================
+   HOVER — Scale + Name
+   ============================================ */
+
+.contact-social-link:hover .contact-social-circle {
+  transform: scale(1.08);
+}
+
+.contact-social-link:hover .contact-social-name {
+  letter-spacing: 2px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 600px) {
+  .contact-social-links {
+    gap: 2.5rem;
+  }
+
+  .contact-social-circle {
+    width: 80px;
+    height: 80px;
+  }
+
+  .contact-social-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .contact-social-name {
+    font-size: 10px;
+    letter-spacing: 1px;
   }
 }
