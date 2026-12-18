@@ -78,7 +78,18 @@
   "title": "Let's Collaborate",
   "description": "Have a question or a custom request? We'd love to hear from you.",
   "socialTitle": "FOLLOW OUR JOURNEY",
-  "socialSubtitle": "Connect with us on social media"
+  "socialSubtitle": "Connect with us on social media",
+  "detailsTitle": "REACH US",
+"detailsSubtitle": "We're here to help — reach out anytime",
+"mapTitle": "FIND US",
+"mapSubtitle": "Visit our workshop — we'd love to meet you",
+  "phone": "Call Us",
+  "email": "Email Us",
+  "hours": "Working Hours",
+  "hoursValue": "Mon - Sun: 9 AM – 7 PM",
+
+  "addressTitle": "Visit Our Workspace",
+  "address": "Coimbatore, Tamil Nadu – 641004"
 },
   "form": {
     "name": "Full Name",
