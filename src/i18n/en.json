@@ -107,5 +107,11 @@
   "facebook": "Facebook",
   "whatsapp": "WhatsApp",
   "youtube": "YouTube"
+},
+"footer": {
+  "rights": "All rights reserved.",
+  "developedBy": "Developed by"
+
 }
+
 }

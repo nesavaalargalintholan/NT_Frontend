@@ -107,6 +107,10 @@
   "facebook": "ஃபேஸ்புக்",
   "whatsapp": "வாட்ஸ்அப்",
   "youtube": "யூடியூப்"
+},
+"footer": {
+  "rights": "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
+  "developedBy": "Developed by"
 }
 
 }

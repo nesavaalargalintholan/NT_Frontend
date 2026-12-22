@@ -58,8 +58,15 @@ export default function Navbar() {
         <div className="navbar-inner">
           {/* Brand */}
           <button className="brand" onClick={() => scrollTo("home")}>
-            <span className="brand-sub">Nesavalargalin</span>
-            <span className="text-gold-gradient">Tholan</span>
+            <img
+              src="/image/Logo_Bg.png"
+              alt="Nesavalargalin Tholan Logo"
+              className="brand-logo"
+            />
+            <span className="brand-text">
+              <span className="brand-sub">Nesavaalargalin</span>
+              <span className="text-gold-gradient">Tholan</span>
+            </span>
           </button>
 
           {/* Desktop links */}
@@ -131,7 +138,7 @@ export default function Navbar() {
         .navbar-inner {
           max-width: 1200px;
           margin: 0 auto;
-          padding: 14px 28px;
+          padding: 14px 8px;
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -144,19 +151,41 @@ export default function Navbar() {
           border: none;
           cursor: pointer;
           display: flex;
-          align-items: baseline;
-          gap: 8px;
+          align-items: center;       /* 👈 Logo + Text Center-ஆ */
+          gap: 10px;
           font-family: var(--font-heading);
-          text-decoration: none; 
+          text-decoration: none;
         }
+
+        .brand-logo {
+          height: 50px;              /* 👈 Logo உயரம் */
+          width: auto;
+          object-fit: contain;
+          transition: transform 0.3s ease;
+          filter: drop-shadow(0 0 6px rgba(198, 161, 91, 0.25));
+        }
+
+        .brand:hover .brand-logo {
+          transform: scale(1.08);    /* 👈 Hover-ல லேசா பெரிசாகும் */
+        }
+
+        .brand-text {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          line-height: 1.1;
+          gap: 0;
+        }
+
         .brand .text-gold-gradient {
-          font-size: 22px;
+          font-size: 20px;           /* 👈 22px → 20px (Logo-க்கு ஏத்து) */
           font-weight: 900;
           letter-spacing: 2px;
         }
+
         .brand-sub {
-          font-size: 13px;
-          letter-spacing: 3px;
+          font-size: 11px;           /* 👈 13px → 11px */
+          letter-spacing: 2.5px;
           color: var(--text-muted);
           font-weight: 600;
         }
@@ -268,12 +297,11 @@ export default function Navbar() {
         /* ---- Mobile menu ---- */
         .mobile-menu {
           position: fixed;
-          top: 62px;
+          top: 70px;
           left: 0;
           right: 0;
           z-index: 999;
           background: var(--surface);
-          border-bottom: 1px solid var(--border);
           display: flex;
           flex-direction: column;
           max-height: 0;
@@ -302,24 +330,42 @@ export default function Navbar() {
         }
 
         /* ---- Responsive ---- */
-        @media (max-width: 860px) {
-          .nav-links { display: none; }
-          .hamburger { display: flex; }
-          
-          /* 👇 மொபைல்-ல ரெண்டும் தெரிய */
-          .brand {
-            flex-direction: column; /* ரெண்டு வரியா வேண்டும்னா */
-            align-items: flex-start;
-            gap: 0;
-          }
-          .brand-sub { 
-            font-size: 10px; /* சின்னதா ஆக்குறோம் */
-            display: block;  /* மறைக்க வேண்டாம் */
-          }
-          .brand .text-gold-gradient {
-            font-size: 18px; /* "Tholan" சைஸ் கொஞ்சம் குறைக்க */
-          }
-        }
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  .navbar-inner {
+    padding: 15px 18px;        /* 👈 14px 28px → 10px 16px */
+    gap: 12px;                 /* 👈 24px → 10px */
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brand-logo {
+    height: 38px;              /* 👈 34px → 28px */
+  }
+
+  .brand-sub {
+    font-size: 11px;            /* 👈 9px → 8px */
+    letter-spacing: 1px;
+  }
+
+  .brand .text-gold-gradient {
+    font-size: 16px;           /* 👈 16px → 14px */
+    letter-spacing: 1px;
+  }
+
+  .nav-actions {
+    gap: 8px;                  /* 👈 16px → 8px */
+  }
+
+  .lang-toggle {
+    padding: 4px 10px;         /* 👈 6px 14px → 4px 10px */
+    font-size: 12px;
+  }
+}
       `}</style>
     </>
   );
