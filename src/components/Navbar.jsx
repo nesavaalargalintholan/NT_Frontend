@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useLang } from "../context/LangContext";
+import { FiPhone } from "react-icons/fi";
 
 const SECTIONS = ["home", "about", "services", "blogs", "contact"];
 
@@ -9,7 +10,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Scroll பண்ணும்போது Navbar background மாற
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -17,7 +17,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Scroll Spy (எந்த செக்ஷன்ல இருக்கோம்-னு கண்டுபிடிக்க)
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -42,7 +41,6 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  // Click பண்ணும்போது Scroll ஆக
   const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) {
@@ -56,7 +54,7 @@ export default function Navbar() {
     <>
       <nav className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
         <div className="navbar-inner">
-          {/* Brand */}
+          {/* Brand — Left Edge */}
           <button className="brand" onClick={() => scrollTo("home")}>
             <img
               src="/image/Logo_Bg.png"
@@ -84,13 +82,19 @@ export default function Navbar() {
             ))}
           </ul>
 
-          {/* Language toggle + mobile hamburger */}
+          {/* Language toggle + Contact + Hamburger */}
           <div className="nav-actions">
             <button className="lang-toggle" onClick={toggleLang}>
               <span className={lang === "en" ? "lang-active" : ""}>ENG</span>
               <span className="lang-sep">|</span>
               <span className={lang === "ta" ? "lang-active" : ""}>தமிழ்</span>
             </button>
+
+            <a href="tel:+918056641551" className="nav-contact">
+              <FiPhone className="nav-contact-icon" />
+              <span className="nav-contact-label">{t("nav.contact")} : </span>
+              <span className="nav-contact-num">+91 80566 41551</span>
+            </a>
 
             <button
               className="hamburger"
@@ -116,6 +120,11 @@ export default function Navbar() {
             {t(`nav.${id}`)}
           </button>
         ))}
+
+        <a href="tel:+918056641551" className="mobile-contact">
+          <FiPhone />
+          <span>{t("nav.contact")}: +91 80566 41551</span>
+        </a>
       </div>
 
       {/* ---------- Scoped styles ---------- */}
@@ -135,14 +144,16 @@ export default function Navbar() {
           border-bottom: 1px solid var(--border);
           box-shadow: var(--shadow-sm);
         }
+
+        /* 👇 Zoom-safe Navbar */
         .navbar-inner {
-          max-width: 1200px;
+          max-width: 100%;
           margin: 0 auto;
-          padding: 14px 8px;
-          display: flex;
+          padding: clamp(10px, 1.2vw, 16px) clamp(20px, 4vw, 60px);
+          display: grid;
+          grid-template-columns: auto 1fr auto;   /* 👈 Brand | Center | Actions */
           align-items: center;
-          justify-content: space-between;
-          gap: 24px;
+          gap: clamp(12px, 2vw, 24px);
         }
 
         /* ---- Brand ---- */
@@ -151,14 +162,16 @@ export default function Navbar() {
           border: none;
           cursor: pointer;
           display: flex;
-          align-items: center;       /* 👈 Logo + Text Center-ஆ */
-          gap: 10px;
+          align-items: center;
+          gap: clamp(6px, 0.8vw, 10px);
           font-family: var(--font-heading);
           text-decoration: none;
+          flex-shrink: 0;
+          justify-self: start;
         }
 
         .brand-logo {
-          height: 50px;              /* 👈 Logo உயரம் */
+          height: clamp(38px, 4vw, 60px);     /* 👈 Fluid Logo */
           width: auto;
           object-fit: contain;
           transition: transform 0.3s ease;
@@ -166,7 +179,7 @@ export default function Navbar() {
         }
 
         .brand:hover .brand-logo {
-          transform: scale(1.08);    /* 👈 Hover-ல லேசா பெரிசாகும் */
+          transform: scale(1.08);
         }
 
         .brand-text {
@@ -178,14 +191,14 @@ export default function Navbar() {
         }
 
         .brand .text-gold-gradient {
-          font-size: 20px;           /* 👈 22px → 20px (Logo-க்கு ஏத்து) */
+          font-size: clamp(15px, 1.6vw, 20px);
           font-weight: 900;
-          letter-spacing: 2px;
+          letter-spacing: clamp(1px, 0.15vw, 2px);
         }
 
         .brand-sub {
-          font-size: 11px;           /* 👈 13px → 11px */
-          letter-spacing: 2.5px;
+          font-size: clamp(9px, 0.8vw, 11px);
+          letter-spacing: clamp(1px, 0.2vw, 2.5px);
           color: var(--text-muted);
           font-weight: 600;
         }
@@ -194,22 +207,24 @@ export default function Navbar() {
         .nav-links {
           display: flex;
           list-style: none;
-          gap: 6px;
+          gap: clamp(2px, 0.4vw, 6px);
           margin: 0;
           padding: 0;
+          justify-self: center;
         }
         .nav-link {
           position: relative;
           background: none;
           border: none;
           cursor: pointer;
-          padding: 10px 16px;
+          padding: clamp(6px, 0.7vw, 10px) clamp(10px, 1vw, 16px);
           font-family: var(--font-heading);
-          font-size: 14px;
+          font-size: clamp(12px, 0.95vw, 14px);
           font-weight: 600;
           letter-spacing: 0.5px;
           color: var(--text-muted);
           transition: color 0.25s ease;
+          white-space: nowrap;
         }
         .nav-link:hover {
           color: var(--primary);
@@ -218,11 +233,10 @@ export default function Navbar() {
           color: var(--primary-dark);
         }
 
-        /* Gold underline */
         .nav-underline {
           position: absolute;
-          left: 16px;
-          right: 16px;
+          left: 12px;
+          right: 12px;
           bottom: 4px;
           height: 2px;
           border-radius: 2px;
@@ -235,12 +249,16 @@ export default function Navbar() {
           transform: scaleX(1);
         }
 
-        /* ---- Actions ---- */
+        /* ---- Actions (Right Side) ---- */
         .nav-actions {
           display: flex;
           align-items: center;
-          gap: 16px;
+          gap: clamp(8px, 1.2vw, 18px);       /* 👈 Fluid Gap */
+          flex-shrink: 0;
+          justify-self: end;
         }
+
+        /* ---- Language Toggle ---- */
         .lang-toggle {
           display: flex;
           align-items: center;
@@ -248,13 +266,14 @@ export default function Navbar() {
           background: var(--surface);
           border: 1px solid var(--border-gold);
           border-radius: var(--radius-pill);
-          padding: 6px 14px;
+          padding: clamp(4px, 0.4vw, 6px) clamp(10px, 1vw, 14px);
           cursor: pointer;
           font-family: var(--font-heading);
-          font-size: 13px;
+          font-size: clamp(11px, 0.9vw, 13px);
           font-weight: 700;
           color: var(--text-muted);
           transition: all 0.25s ease;
+          white-space: nowrap;
         }
         .lang-toggle:hover {
           border-color: var(--gold-antique);
@@ -265,6 +284,67 @@ export default function Navbar() {
         }
         .lang-sep {
           color: var(--border);
+        }
+
+        /* ---- Contact Number (Desktop) ---- */
+        .nav-contact {
+          display: flex;
+          align-items: center;
+          gap: clamp(4px, 0.5vw, 8px);
+          padding: clamp(5px, 0.6vw, 8px) clamp(10px, 1vw, 16px);
+          background: var(--surface);
+          border: 1px solid var(--border-gold);
+          border-radius: var(--radius-pill);
+          color: var(--primary-dark);
+          text-decoration: none;
+          transition: all 0.3s ease;
+          box-shadow: var(--shadow-sm);
+          white-space: nowrap;
+        }
+
+        .nav-contact:hover {
+          background: var(--primary-dark);
+          border-color: var(--primary-dark);
+          color: #fff;
+          box-shadow: var(--glow-gold);
+          transform: translateY(-2px);
+        }
+
+        .nav-contact-icon {
+          font-size: clamp(13px, 1.1vw, 16px);
+          color: var(--gold-antique);
+          transition: color 0.3s ease;
+        }
+
+        .nav-contact:hover .nav-contact-icon {
+          color: #fff;
+        }
+
+        .nav-contact-label {
+          font-family: var(--font-heading);
+          font-size: clamp(10px, 0.9vw, 12px);
+          font-weight: 700;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          color: var(--primary);
+          transition: color 0.3s ease;
+        }
+
+        .nav-contact:hover .nav-contact-label {
+          color: #fff;
+        }
+
+        .nav-contact-num {
+          font-family: var(--font-heading);
+          font-size: clamp(11px, 1vw, 14px);
+          font-weight: 800;
+          letter-spacing: 0.5px;
+          color: var(--primary-dark);
+          transition: color 0.3s ease;
+        }
+
+        .nav-contact:hover .nav-contact-num {
+          color: #fff;
         }
 
         /* ---- Hamburger ---- */
@@ -297,7 +377,7 @@ export default function Navbar() {
         /* ---- Mobile menu ---- */
         .mobile-menu {
           position: fixed;
-          top: 70px;
+          top: clamp(60px, 8vh, 80px);
           left: 0;
           right: 0;
           z-index: 999;
@@ -309,7 +389,7 @@ export default function Navbar() {
           transition: max-height 0.35s ease;
         }
         .mobile-menu.open {
-          max-height: 360px;
+          max-height: 480px;
         }
         .mobile-link {
           background: none;
@@ -329,43 +409,61 @@ export default function Navbar() {
           border-left: 3px solid var(--gold-antique);
         }
 
+        .mobile-contact {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 14px 28px;
+          font-family: var(--font-heading);
+          font-size: 14px;
+          font-weight: 700;
+          color: var(--primary-dark);
+          text-decoration: none;
+          background: var(--primary-soft);
+          border-top: 1px solid var(--border);
+        }
+
         /* ---- Responsive ---- */
-@media (max-width: 860px) {
-  .nav-links { display: none; }
-  .hamburger { display: flex; }
+        @media (max-width: 860px) {
+          .nav-links { display: none; }
+          .hamburger { display: flex; }
 
-  .navbar-inner {
-    padding: 15px 18px;        /* 👈 14px 28px → 10px 16px */
-    gap: 12px;                 /* 👈 24px → 10px */
-  }
+          /* 👇 Mobile-ல Grid-க்கு பதிலா Flex */
+          .navbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            gap: 12px;
+          }
 
-  .brand {
-    gap: 6px;
-  }
+          .nav-contact {
+            display: none;
+          }
 
-  .brand-logo {
-    height: 38px;              /* 👈 34px → 28px */
-  }
+          .brand-logo {
+            height: 38px;
+          }
 
-  .brand-sub {
-    font-size: 11px;            /* 👈 9px → 8px */
-    letter-spacing: 1px;
-  }
+          .brand-sub {
+            font-size: 10px;
+            letter-spacing: 1px;
+          }
 
-  .brand .text-gold-gradient {
-    font-size: 16px;           /* 👈 16px → 14px */
-    letter-spacing: 1px;
-  }
+          .brand .text-gold-gradient {
+            font-size: 16px;
+            letter-spacing: 1px;
+          }
 
-  .nav-actions {
-    gap: 8px;                  /* 👈 16px → 8px */
-  }
+          .nav-actions {
+            gap: 10px;
+          }
 
-  .lang-toggle {
-    padding: 4px 10px;         /* 👈 6px 14px → 4px 10px */
-    font-size: 12px;
-  }
-}
+          .lang-toggle {
+            padding: 4px 10px;
+            font-size: 12px;
+          }
+        }
       `}</style>
     </>
   );

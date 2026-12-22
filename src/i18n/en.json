@@ -25,11 +25,26 @@
   "serviceTitle": "Trusted Service",
   "serviceDesc": "Always-ready service to keep your looms running."
 },
-  "about": {
-    "label": "About Us",
-    "title": "The Story of Thari",
-    "description": "Thari is a celebration of traditional handloom craftsmanship. Every thread tells a story of heritage, patience, and artistry passed down through generations of weavers."
-  },
+"about": {
+  "eyebrow": "ABOUT NESAVAALARGALIN THOLAN",
+  "heroTitle1": "Rooted in Experience.",
+  "heroTitle2": "Driven by Excellence.",
+  "heroDesc": "Bringing together decades of weaving knowledge, technical expertise, and a commitment to the textile industry.",
+
+  "storyLabel": "OUR STORY",
+  "storyHeading1": "The Story Behind",
+  "storyHeading2": "Nesavaalargalin Tholan",
+  "storyP1": "Nesavaalargalin Tholan represents a deep understanding of the weaving industry, built upon more than three decades of practical experience.",
+  "storyP2": "Established with a vision to bring industry knowledge, technical expertise, and dependable solutions together, we focus on serving the evolving needs of the powerloom and textile sector.",
+  "storyP3": "Our foundation comes from years of hands-on involvement in weaving, fabric production, saree manufacturing, and machinery operations.",
+  "experienceYears": "Years of Industry Experience",
+
+  "commitmentLabel": "OUR COMMITMENT",
+  "commitmentHeading1": "Building Trust Through",
+  "commitmentHeading2": " Experience.",
+  "commitmentP1": "At Nesavaalargalin Tholan, our commitment is to bring valuable industry knowledge to every customer interaction. We aim to support textile businesses with dependable solutions, honest guidance, and a clear understanding of their requirements.",
+  "commitmentP2": "By combining decades of experience with a forward-looking approach, we strive to contribute to the evolving needs of the weaving and textile industry."
+},
 "services": {
 "label": "Reliable Solutions",
 "title": "Our Services",
