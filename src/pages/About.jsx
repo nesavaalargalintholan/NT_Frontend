@@ -6,7 +6,7 @@ export const About = () => {
 
   return (
     <>
-      <main className="about-page">
+      <main id="about" className="about-page">
 
         {/* HERO */}
         <section className="about-hero">
