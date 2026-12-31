@@ -6,7 +6,7 @@ export const About = () => {
 
   return (
     <>
-      <main id="about" className="about-page">
+      <main id="about" className="about-page" style={{ scrollMarginTop: "90px" }}>
 
         {/* HERO */}
         <section className="about-hero">
