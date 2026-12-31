@@ -33,6 +33,14 @@ const Blogs = () => {
     return 0;
   };
 
+  // ✅ Language fallback — empty-ஆ இருந்தா மற்ற language காட்டு
+  const pickText = (c, keyEn, keyTa) => {
+    const en = (c[keyEn] || "").trim();
+    const ta = (c[keyTa] || "").trim();
+    if (lang === "ta") return ta || en || "";
+    return en || ta || "";
+  };
+
   const platformIcon = (p) => {
     if (p === "youtube") return <FaYoutube className="brand-youtube" />;
     if (p === "instagram") return <FaInstagram className="brand-instagram" />;
@@ -123,9 +131,20 @@ const Blogs = () => {
       <section id="blogs" className="section-terracotta">
         <div className="section-inner">
           <p className="label label-gold">{t("blogs.label")}</p>
-          <h2 className="section-title" style={{ color: "#fff" }}>
-            Our <span className="text-gold-gradient">Blog</span>
-          </h2>
+<h2 className="section-title" style={{ color: "#fff" }}>
+  {(() => {
+    const title = t("blogs.title") || "";
+    const words = title.trim().split(" ");
+    if (words.length === 1) return <span className="text-gold-gradient">{title}</span>;
+    const last = words.pop();
+    return (
+      <>
+        {words.join(" ")}{" "}
+        <span className="text-gold-gradient">{last}</span>
+      </>
+    );
+  })()}
+</h2>
           <div className="gold-divider" />
           <p className="section-desc" style={{ color: "rgba(255,255,255,0.8)" }}>
             {t("blogs.description")}
@@ -140,7 +159,10 @@ const Blogs = () => {
                 const isLinkCard = c.type === "link" && !isVideo;
                 const isExpanded = expandedId === i;
                 const isPlaying = playingId === i;
-                const text = lang === "ta" ? c.comment_ta : c.comment_en;
+
+                // ✅ Fallback text
+                const text = pickText(c, "comment_en", "comment_ta");
+                const titleText = pickText(c, "link_title", "link_title_ta");
 
                 const ytId = getYouTubeId(link);
                 const thumb = getThumbnail(c, link);
@@ -161,12 +183,13 @@ const Blogs = () => {
                     className={`comment-wrapper ${isExpanded ? "expanded" : ""}`}
                   >
                     {isVideo ? (
-<div className={`video-card-wrapper ${isIg ? "ig-card" : ""} ${isIgPost ? "ig-post-card" : ""} ${isShorts ? "shorts-card" : ""}`}>                        <div className="video-header">
+                      <div className={`video-card-wrapper ${isIg ? "ig-card" : ""} ${isIgPost ? "ig-post-card" : ""} ${isShorts ? "shorts-card" : ""}`}>
+                        <div className="video-header">
                           <span className="video-platform-logo">
                             {platformIcon(c.platform || (ytId ? "youtube" : "website"))}
                           </span>
-                          <span className="video-title">
-                            {lang === "ta" ? c.link_title_ta : c.link_title}
+                          <span className="video-title" title={titleText}>
+                            {titleText}
                           </span>
                         </div>
 
@@ -187,7 +210,7 @@ const Blogs = () => {
                               allowtransparency="true"
                               allowFullScreen
                               className="instagram-embed"
-                              title={c.link_title || "Instagram post"}
+                              title={titleText || "Instagram post"}
                             />
                           ) : isPlaying ? (
                             ytId ? (
@@ -195,7 +218,7 @@ const Blogs = () => {
                                 width="100%"
                                 height="100%"
                                 src={`https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&playsinline=1`}
-                                title={c.link_title || "video"}
+                                title={titleText || "video"}
                                 frameBorder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 referrerPolicy="strict-origin-when-cross-origin"
@@ -224,7 +247,7 @@ const Blogs = () => {
                               {thumb ? (
                                 <img
                                   src={thumb}
-                                  alt={c.link_title || "video thumbnail"}
+                                  alt={titleText || "video thumbnail"}
                                   className="video-thumb-img"
                                   onError={(e) => {
                                     if (!e.target.dataset.fb && ytId) {
@@ -275,9 +298,7 @@ const Blogs = () => {
                           className="link-card-inner"
                         >
                           <div className="link-platform-icon">{platformIcon(c.platform)}</div>
-                          <p className="link-title">
-                            {lang === "ta" ? c.link_title_ta : c.link_title}
-                          </p>
+                          <p className="link-title">{titleText}</p>
                           <span className="link-open-btn">Open →</span>
                         </a>
                       </div>
@@ -354,11 +375,21 @@ const Blogs = () => {
 
           .video-card-wrapper { width: 100%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(245, 215, 110, 0.3); border-radius: 20px; overflow: hidden; backdrop-filter: blur(6px); transition: all 0.4s ease; margin-top: 190px; }
           .video-card-wrapper.shorts-card { margin-top: 86px; }
-
           .video-card-wrapper.ig-card { margin-top: 6px; }
           .video-card-wrapper:hover { border-color: #F5D76E; box-shadow: 0 0 30px rgba(245, 215, 110, 0.3); }
           .video-header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid rgba(245, 215, 110, 0.2); }
-          .video-platform-logo { font-size: 22px; display: inline-flex; }
+          .video-platform-logo {
+            font-size: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #ffffff;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+          }
           .video-title { font-family: "Cinzel", serif; font-size: 14px; font-weight: 600; color: #fff; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
           .video-thumbnail { position: relative; width: 100%; height: 180px; display: flex; align-items: center; justify-content: center; background: rgba(13, 59, 46, 0.55); overflow: hidden; }
@@ -373,9 +404,7 @@ const Blogs = () => {
 
           /* ✅ Instagram Post */
           .video-thumbnail.ig-post { height: 520px; background: #fff; }
-
           .video-card-wrapper.ig-post-card { margin-top: 50px; }
-
 
           /* ✅ Instagram Reel */
           .video-thumbnail.ig-reel { height: 615px; background: #fff; }
@@ -409,7 +438,7 @@ const Blogs = () => {
             .comment-text { font-size: 14px; }
             .link-card { height: 200px; }
             .video-card-wrapper { margin-top: 72px; }
-.video-card-wrapper.shorts-card { margin-top: 72px; }
+            .video-card-wrapper.shorts-card { margin-top: 72px; }
             .video-card-wrapper.ig-card { margin-top: 6px; }
             .video-thumbnail { height: 140px; }
             .video-thumbnail.yt-watch { height: 160px; }
