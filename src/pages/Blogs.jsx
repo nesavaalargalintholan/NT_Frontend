@@ -85,16 +85,6 @@ const Blogs = () => {
     return ["youtube", "facebook", "instagram"].includes(c.platform);
   };
 
-  const isVerticalContent = (c, link) => {
-    const url = (link || "").toLowerCase();
-    return (
-      (c.platform === "instagram" && /instagram\.com\/(reel|reels|tv)/i.test(url)) ||
-      /youtube\.com\/shorts\//i.test(url) ||
-      /facebook\.com\/reel/i.test(url) ||
-      /fb\.watch/i.test(url)
-    );
-  };
-
   const getThumbnail = (c, link) => {
     const ytId = getYouTubeId(link);
     if (ytId) return `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
@@ -146,7 +136,6 @@ const Blogs = () => {
               {[...comments, ...comments].map((c, i) => {
                 const link = getInstagramUrl(c.link) || c.link || "";
                 const isIg = c.platform === "instagram" && /instagram\.com/i.test(link);
-
                 const isVideo = isVideoCard(c, link);
                 const isLinkCard = c.type === "link" && !isVideo;
                 const isExpanded = expandedId === i;
@@ -155,7 +144,14 @@ const Blogs = () => {
 
                 const ytId = getYouTubeId(link);
                 const thumb = getThumbnail(c, link);
-                const isVertical = isVerticalContent(c, link);
+
+                // ✅ Type detection
+                const isYouTube = /youtube\.com|youtu\.be/i.test(link);
+                const isShorts = /youtube\.com\/shorts\//i.test(link);
+                const isYTWatch = isYouTube && !isShorts;
+                const isIgPost = isIg && /instagram\.com\/p\//i.test(link);
+                const isIgReel = isIg && /instagram\.com\/(reel|reels|tv)/i.test(link);
+                const isFbReel = /facebook\.com\/reel|fb\.watch/i.test(link);
 
                 return (
                   <div
@@ -165,8 +161,7 @@ const Blogs = () => {
                     className={`comment-wrapper ${isExpanded ? "expanded" : ""}`}
                   >
                     {isVideo ? (
-                      <div className={`video-card-wrapper ${isIg ? "ig-card" : ""}`}>
-                        <div className="video-header">
+<div className={`video-card-wrapper ${isIg ? "ig-card" : ""} ${isIgPost ? "ig-post-card" : ""} ${isShorts ? "shorts-card" : ""}`}>                        <div className="video-header">
                           <span className="video-platform-logo">
                             {platformIcon(c.platform || (ytId ? "youtube" : "website"))}
                           </span>
@@ -175,7 +170,13 @@ const Blogs = () => {
                           </span>
                         </div>
 
-                        <div className={`video-thumbnail ${isVertical ? "vertical" : ""} ${isIg ? "ig-embed-wrap" : ""}`}>
+                        <div className={`video-thumbnail
+                          ${isYTWatch ? "yt-watch" : ""}
+                          ${isShorts ? "yt-shorts" : ""}
+                          ${isIgPost ? "ig-post" : ""}
+                          ${isIgReel ? "ig-reel" : ""}
+                          ${isFbReel ? "fb-reel" : ""}
+                        `}>
                           {isIg ? (
                             <iframe
                               src={`${link.replace(/\/$/, "").split("?")[0]}/embed`}
@@ -281,7 +282,7 @@ const Blogs = () => {
                         </a>
                       </div>
                     ) : (
-                      <>
+                      <div className="comment-block">
                         <div className="comment-stars-outer">
                           {[...Array(c.rating || 5)].map((_, s) => (
                             <FaStar
@@ -307,7 +308,7 @@ const Blogs = () => {
                             </button>
                           )}
                         </div>
-                      </>
+                      </div>
                     )}
                   </div>
                 );
@@ -332,6 +333,7 @@ const Blogs = () => {
           .brand-facebook { color: #1877F2; }
           .brand-globe { color: #F5D76E; }
 
+          .comment-block { width: 100%; display: flex; flex-direction: column; align-items: center; margin-top: 150px; }
           .comment-stars-outer { display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin-bottom: 16px; position: relative; height: 70px; }
           .comment-stars-outer .star { font-size: 30px; filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6)); transition: transform 0.3s ease; }
 
@@ -350,9 +352,9 @@ const Blogs = () => {
           .link-title { color: #fff; font-size: 17px; font-weight: 600; text-align: center; margin: 0; font-family: "Cinzel", serif; }
           .link-open-btn { color: #F5D76E; font-family: "Cinzel", serif; font-size: 13px; font-weight: 600; letter-spacing: 1px; }
 
-          /* ✅ Video card: comment card stars-க்கு சமமா கீழே */
-          .video-card-wrapper { width: 100%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(245, 215, 110, 0.3); border-radius: 20px; overflow: hidden; backdrop-filter: blur(6px); transition: all 0.4s ease; margin-top: 86px; }
-          /* ✅ Instagram post மட்டும் மேலே (stars இல்ல) */
+          .video-card-wrapper { width: 100%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(245, 215, 110, 0.3); border-radius: 20px; overflow: hidden; backdrop-filter: blur(6px); transition: all 0.4s ease; margin-top: 190px; }
+          .video-card-wrapper.shorts-card { margin-top: 86px; }
+
           .video-card-wrapper.ig-card { margin-top: 6px; }
           .video-card-wrapper:hover { border-color: #F5D76E; box-shadow: 0 0 30px rgba(245, 215, 110, 0.3); }
           .video-header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid rgba(245, 215, 110, 0.2); }
@@ -361,11 +363,26 @@ const Blogs = () => {
 
           .video-thumbnail { position: relative; width: 100%; height: 180px; display: flex; align-items: center; justify-content: center; background: rgba(13, 59, 46, 0.55); overflow: hidden; }
           .video-thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-          .video-thumbnail.vertical { height: 420px; }
-          .video-thumbnail.vertical .video-thumb-img { object-fit: contain; background: #000; }
 
-          /* ✅ Instagram embed */
-          .video-thumbnail.ig-embed-wrap { height: 520px; background: #fff; }
+          /* ✅ YouTube Video (16:9) */
+          .video-thumbnail.yt-watch { height: 200px; }
+
+          /* ✅ YouTube Shorts (9:16 vertical) */
+          .video-thumbnail.yt-shorts { height: 480px; }
+          .video-thumbnail.yt-shorts .video-thumb-img { object-fit: contain; background: #000; }
+
+          /* ✅ Instagram Post */
+          .video-thumbnail.ig-post { height: 520px; background: #fff; }
+
+          .video-card-wrapper.ig-post-card { margin-top: 50px; }
+
+
+          /* ✅ Instagram Reel */
+          .video-thumbnail.ig-reel { height: 615px; background: #fff; }
+
+          /* ✅ Facebook Reel */
+          .video-thumbnail.fb-reel { height: 480px; background: #fff; }
+
           .instagram-embed { width: 100%; height: 100%; border: none; background: #fff; }
 
           .video-no-thumb { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #F5D76E; font-family: "Cinzel", serif; transition: transform 0.3s ease; }
@@ -386,15 +403,20 @@ const Blogs = () => {
           @media (max-width: 600px) {
             .comment-wrapper { width: 260px; }
             .comment-wrapper.expanded { width: 90vw; }
+            .comment-block { margin-top: 90px; }
             .comment-card { height: 160px; padding: 16px; }
             .comment-stars-outer .star { font-size: 22px; }
             .comment-text { font-size: 14px; }
             .link-card { height: 200px; }
             .video-card-wrapper { margin-top: 72px; }
+.video-card-wrapper.shorts-card { margin-top: 72px; }
             .video-card-wrapper.ig-card { margin-top: 6px; }
             .video-thumbnail { height: 140px; }
-            .video-thumbnail.vertical { height: 340px; }
-            .video-thumbnail.ig-embed-wrap { height: 460px; }
+            .video-thumbnail.yt-watch { height: 160px; }
+            .video-thumbnail.yt-shorts { height: 380px; }
+            .video-thumbnail.ig-post { height: 460px; }
+            .video-thumbnail.ig-reel { height: 520px; }
+            .video-thumbnail.fb-reel { height: 380px; }
             .video-play-icon-btn { width: 52px; height: 52px; }
             .video-play-icon-btn .play-icon { font-size: 18px; }
           }
